@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maid & Nanny Service Management Platform</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Maid & Nanny Service Management Platform</h1>
+  <nav>
+    <button class="tab-btn active" data-tab="browse">Browse Workers</button>
+    <button class="tab-btn" data-tab="register">Register Worker</button>
+    <button class="tab-btn" data-tab="bookings">My Bookings (Admin)</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- Browse Workers -->
+  <section id="browse" class="tab-content active">
+    <h2>Available Maids & Nannies</h2>
+    <div class="filters">
+      <select id="filterType">
+        <option value="">All Types</option>
+        <option value="Maid">Maid</option>
+        <option value="Nanny">Nanny</option>
+      </select>
+      <button id="refreshWorkers">Refresh</button>
+    </div>
+    <div id="workerList" class="card-grid"></div>
+  </section>
+
+  <!-- Register Worker -->
+  <section id="register" class="tab-content">
+    <h2>Register a New Worker</h2>
+    <form id="workerForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <select id="type" required>
+        <option value="">Select Type</option>
+        <option value="Maid">Maid</option>
+        <option value="Nanny">Nanny</option>
+      </select>
+      <input type="text" id="phone" placeholder="Phone Number" required>
+      <input type="text" id="address" placeholder="Address">
+      <input type="number" id="experience" placeholder="Experience (years)" min="0">
+      <input type="text" id="skills" placeholder="Skills (comma separated)">
+      <input type="number" id="hourlyRate" placeholder="Hourly Rate (₹)" required>
+      <button type="submit">Register Worker</button>
+    </form>
+    <p id="registerMsg"></p>
+  </section>
+
+  <!-- Bookings -->
+  <section id="bookings" class="tab-content">
+    <h2>All Bookings</h2>
+    <button id="refreshBookings">Refresh</button>
+    <div id="bookingList" class="card-grid"></div>
+  </section>
+
+</main>
+
+<!-- Booking Modal -->
+<div id="bookModal" class="modal hidden">
+  <div class="modal-content">
+    <span class="close" id="closeModal">&times;</span>
+    <h2>Book <span id="bookWorkerName"></span></h2>
+    <form id="bookingForm">
+      <input type="hidden" id="workerId">
+      <input type="text" id="customerName" placeholder="Your Name" required>
+      <input type="text" id="customerPhone" placeholder="Your Phone" required>
+      <input type="text" id="customerAddress" placeholder="Your Address" required>
+      <input type="date" id="serviceDate" required>
+      <input type="time" id="serviceTime" required>
+      <button type="submit">Confirm Booking</button>
+    </form>
+    <p id="bookingMsg"></p>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
